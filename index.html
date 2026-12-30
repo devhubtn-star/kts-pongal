@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ta" data-theme="peacock">
+<html lang="ta">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="தமிழர் திருநாள் தைப்பொங்கல் விழா 2027. Register for the Korea Tamil Sangam Pongal festival in about 3 minutes.">
 <link rel="icon" href="logo.webp">
 <meta property="og:type" content="website"><meta property="og:title" content="KTS Pongal 2027 registration"><meta property="og:description" content="தமிழர் திருநாள் தைப்பொங்கல் விழா 2027. Register for the Korea Tamil Sangam Pongal festival in about 3 minutes."><meta property="og:image" content="https://devhubtn-star.github.io/kts-pongal/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://devhubtn-star.github.io/kts-pongal/">
-<meta name="theme-color" content="#07566b">
+<meta name="theme-color" content="#8f2f1c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -246,11 +246,36 @@ footer{max-width:1180px;margin:0 auto;padding:44px 28px 48px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.tl,.pay,.lang,.toran,#scene,aside,.copy,.again{display:none!important}}
-.loading .band{display:none}.loading .lang{visibility:hidden}.loading main{display:none}
-#wait{max-width:640px;margin:0 auto;padding:36px 28px;text-align:center;font-size:1.2rem}#wait .start{margin-top:18px}#wait button{border:0;font-family:inherit;cursor:pointer}
+.loading{overflow:hidden}.loading>header,.loading>main,.loading>.skip,.loading>#test{visibility:hidden}
+#opening{position:fixed;inset:0;z-index:50;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;background:#8f2f1c radial-gradient(circle at 50% 46%,#a8402a 0,#8f2f1c 62%,#7c2616 100%);color:#fff4e0;font-family:"Anek Tamil","Nirmala UI",system-ui,sans-serif;text-align:center}
+#opening .who{display:flex;align-items:center;gap:12px;padding:28px 24px 0;text-align:left;font-weight:700;font-size:1.0625rem;line-height:1.25}
+#opening .who img{width:64px;height:auto}
+#opening svg{align-self:center;width:min(94vw,600px);height:100%;max-height:600px;min-height:0;overflow:visible}
+#opening .say{padding:0 24px max(44px,env(safe-area-inset-bottom));font-weight:800;font-size:1.75rem;line-height:1.3}
+#opening .say span{display:block;font-weight:500;font-size:1.0625rem}
+#opening .line{fill:none;stroke:#fff8ec;stroke-width:8.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:kdraw 3.2s cubic-bezier(.45,.05,.4,1) .35s both}
+#opening .dust{stroke-width:17;opacity:.2}
+#opening .dot{fill:#fff8ec;transform-box:fill-box;transform-origin:center;animation:kdot .3s ease-out both}
+#opening .flower{animation:kdot .45s cubic-bezier(.2,.8,.3,1) both}
+#opening .garland{animation:kglow 2.4s ease-in-out 4.6s infinite}
+#opening i{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px;border-radius:50%;transform:scale(0)}
+#opening .say button{display:block;margin:18px auto 0;min-height:52px;padding:10px 26px;border:0;border-radius:8px;background:#ffc233;color:#2b1712;font:700 1.0625rem/1.3 inherit;font-family:inherit;cursor:pointer}
+#opening .say button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#opening .say.bad{max-width:34rem;font-size:1.25rem}
+@keyframes kdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes kglow{50%{opacity:.55}}
+@keyframes kdot{from{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){#opening *{animation:none!important}}
+@media (max-height:520px){#opening{grid-template:1fr 1fr/1fr 1fr;align-items:center}#opening svg{grid-area:1/2/3/3;width:48vw}#opening .who{white-space:nowrap}#opening .who{align-self:end;padding-top:0}#opening .say{align-self:start;padding-top:18px;font-size:1.5rem}}
 </style>
 </head>
 <body class="loading">
+<noscript><style>#opening{display:none!important}</style><p style="text-align:center;padding:24px">This form needs JavaScript. இந்தப் படிவத்திற்கு JavaScript தேவை.</p></noscript>
+<div id="opening" role="status">
+ <div class="who"><img src="logo.webp" alt=""><span>கொரிய<br>தமிழ்ச் சங்கம்</span></div>
+ <svg viewBox="-375 -375 750 750" aria-hidden="true"></svg>
+ <p class="say">படிவம் திறக்கிறது<span lang="en">Opening the form</span></p><i></i>
+</div>
 <a class="skip" href="#form"><span class="t">பதிவுப் படிவத்திற்குச் செல்க</span><span class="e">Skip to the form</span></a>
 <div id="test" hidden><span><span class="t">முன்னோட்டம். இங்கு அனுப்புவது எதுவும் சேமிக்கப்படாது.</span><span class="e">Preview. Nothing you send here is saved.</span></span><label><span class="t">தோற்றம்</span><span class="e">Theme</span> <select id="themes"></select></label></div>
 <header>
@@ -272,8 +297,6 @@ footer{max-width:1180px;margin:0 auto;padding:44px 28px 48px}
 </div></div>
 </header>
 
-<div id="wait" role="status"><p>படிவம் திறக்கிறது…<br><span lang="en">Opening the form…</span></p></div>
-<noscript><p style="text-align:center;padding:24px">This form needs JavaScript. இந்தப் படிவத்திற்கு JavaScript தேவை.</p></noscript>
 <main>
 <div id="left">
 <form id="form" novalidate>
@@ -383,12 +406,39 @@ const ask=(fn,arg)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),60
 window.google={script:{run:{withSuccessHandler:s=>({withFailureHandler:f=>({register:d=>{ask('register',d).then(r=>{if(r.ok)saved=true;return s(r)},f)}})})}}};
 let saved=false;
 addEventListener('beforeunload',e=>{const x=document.getElementById('first');if(!saved&&x&&(x.value||document.getElementById('email').value))e.preventDefault()});
-const wait=document.getElementById('wait');
-document.querySelector('.toran').innerHTML=toranArt(2650);
-function load(){const was=wait.innerHTML;ask('page').then(r=>{if(!r.ok||!r.cfg)throw new Error('No settings');if(/^(ta|en)$/.test(Q.get('lang')))r.cfg.language=Q.get('lang');if(Q.get('theme'))r.cfg.theme=Q.get('theme');
-  wait.remove();document.body.classList.remove('loading');start(r.cfg)}).catch(e=>{console.error(e);if(!wait.isConnected)return;
-  wait.innerHTML='<p>படிவத்தைத் திறக்க இயலவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.<br><span lang="en">The form could not open. Check your connection and try again.</span></p><button class="start" type="button">மீண்டும் முயல்க / Try again</button>';
-  wait.querySelector('button').onclick=()=>{wait.innerHTML=was;load()}})}
+const KtsOpening=(()=>{
+ const N=3,dots=[],has=(x,y)=>Math.abs(x)+Math.abs(y)<=N,D=[[0,-1],[1,0],[0,1],[-1,0]];   // up, right, down, left
+ for(let y=-N;y<=N;y++)for(let x=-N;x<=N;x++)if(has(x,y))dots.push([x,y]);
+ // The line passes diagonally between two dots and turns round where there is no neighbour.
+ const seen=new Set(),loops=[],f=n=>+n.toFixed(3),c1=n=>Math.round(n*100);   // one step between dots is 100 units
+ for(const [sx,sy] of dots)for(let q=0;q<4;q++){
+  let x=sx,y=sy,s=q,o=(q+1)%4,d='',n=0;
+  if(seen.has([x,y,Math.min(s,o),Math.max(s,o)]+''))continue;
+  for(;;){const k=[x,y,Math.min(s,o),Math.max(s,o)]+'';if(seen.has(k))break;seen.add(k);n++;
+   const [a,b]=D[s],[c,e]=D[o],A=has(x+a,y+b),B=has(x+c,y+e),r=.7071,p=[x+a*(A?.5:.46),y+b*(A?.5:.46)],z=[x+c*(B?.5:.46),y+e*(B?.5:.46)];
+   const t=A?[(c-a)*r,(e-b)*r]:[c,e],u=B?[(c-a)*r,(e-b)*r]:[-a,-b],h=A&&B?.2:.27;
+   if(!d)d=`M${c1(p[0])} ${c1(p[1])}`;
+   d+=`C${c1(p[0]+t[0]*h)} ${c1(p[1]+t[1]*h)} ${c1(z[0]-u[0]*h)} ${c1(z[1]-u[1]*h)} ${c1(z[0])} ${c1(z[1])}`;
+   // next piece: into the neighbour, or round the same dot
+   if(B){x+=c;y+=e;const from=(o+2)%4,to=(s+2)%4;s=from;o=to}else{const to=(s+2)%4;s=o;o=to}}
+  loops.push(d+'Z')}
+ const el=document.getElementById('opening'),svg=el.querySelector('svg'),i=el.querySelector('i');
+ const flower=(x,y,late)=>`<g class="garland" transform="translate(${x*100} ${y*100})"><g class="flower" style="animation-delay:${f(late)}s">${[...Array(9)].map((_,k)=>`<circle cx="${c1(.13*Math.cos(k*.698))}" cy="${c1(.13*Math.sin(k*.698))}" r="7.5" fill="#f58a1f"/>`).join('')}<circle r="13" fill="#ffc233"/><circle r="5" fill="#f58a1f"/></g></g>`;
+ svg.innerHTML=dots.map(([x,y])=>{const q=Math.hypot(x,y),edge=Math.abs(x)+Math.abs(y)===N;return `<circle class="dot" cx="${x*100}" cy="${y*100}" r="7.5" style="animation-delay:${f(q*.09)}s"/>`+(edge||!q?flower(x,y,3+(q?(Math.atan2(x,-y)/6.283+1)%1*.9:1)):'')}).join('')
+  +loops.map(d=>`<path class="line dust" pathLength="1" d="${d}"/><path class="line" pathLength="1" d="${d}"/>`).join('');
+ return{loops:loops.length,ready(colour,then){
+  const b=svg.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))/10+.5;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return Promise.resolve().then(then).then(()=>el.remove());
+  i.style.cssText=`left:${x}px;top:${y}px;background:${colour}`;
+  return i.animate([{transform:'scale(0)'},{transform:`scale(${R})`}],{duration:650,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished.then(then).then(()=>{return el.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).finished}).then(()=>el.remove());
+ },fail(retry){
+  const say=el.querySelector('.say'),was=say.innerHTML;i.getAnimations().forEach(a=>a.cancel());say.classList.add('bad');
+  say.innerHTML='படிவத்தைத் திறக்க இயலவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.<span lang="en">The form could not open. Check your connection and try again.</span><button type="button">மீண்டும் முயல்க / Try again</button>';
+  say.querySelector('button').onclick=()=>{say.classList.remove('bad');say.innerHTML=was;retry()};
+ }}})();
+function load(){ask('page').then(r=>{if(!r.ok||!r.cfg)throw new Error('No settings');if(/^(ta|en)$/.test(Q.get('lang')))r.cfg.language=Q.get('lang');if(Q.get('theme'))r.cfg.theme=Q.get('theme');
+  const root=document.documentElement;root.dataset.theme=r.cfg.theme;
+  return KtsOpening.ready(getComputedStyle(root).getPropertyValue('--hero').trim(),()=>{document.body.classList.remove('loading');start(r.cfg)})}).catch(e=>{console.error(e);document.body.classList.add('loading');KtsOpening.fail(load)})}
 function start(LIVE_SETTINGS){
 
 const SAMPLE={};
